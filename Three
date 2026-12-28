@@ -1,0 +1,158 @@
+class Stack:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.stack = [None] * capacity
+        self.top = -1
+
+    def isEmpty(self):
+        return self.top == -1
+
+    def isFull(self):
+        return self.top == self.capacity - 1
+
+    def push(self, x):
+        if self.isFull():
+            print("Stack Overflow!")
+        else:
+            self.top += 1
+            self.stack[self.top] = x
+            print("Element pushed:", x)
+
+    def pop(self):
+        if self.isEmpty():
+            print("Stack Underflow!")
+            return None
+        else:
+            x = self.stack[self.top]
+            self.stack[self.top] = None
+            self.top -= 1
+            return x
+
+    def peek(self):
+        if self.isEmpty():
+            print("Stack is Empty!")
+            return None
+        else:
+            return self.stack[self.top]
+
+    def display(self):
+        if self.isEmpty():
+            print("Stack is Empty!")
+        else:
+            print("Stack:", self.stack[:self.top + 1])
+
+
+# Parentheses Matching
+def parentheses_matching(expr):
+    s = Stack(len(expr))
+
+    for ch in expr:
+        if ch in "({[":
+            s.push(ch)
+
+        elif ch in ")}]":
+            if s.isEmpty():
+                return False
+
+            top = s.pop()
+
+            if (ch == ')' and top != '(' or
+                ch == '}' and top != '{' or
+                ch == ']' and top != '['):
+                return False
+
+    return s.isEmpty()
+
+
+# Postfix Expression Evaluation
+def postfix_evaluation(expr):
+    tokens = expr.split()
+    s = Stack(len(tokens))
+
+    for ch in tokens:
+        if ch.lstrip('-').isdigit():
+            s.push(int(ch))
+
+        else:
+            if s.top < 1:
+                print("Invalid Postfix Expression!")
+                return
+
+            b = s.pop()
+            a = s.pop()
+
+            if ch == '+':
+                s.push(a + b)
+            elif ch == '-':
+                s.push(a - b)
+            elif ch == '*':
+                s.push(a * b)
+            elif ch == '/':
+                if b == 0:
+                    print("Division by zero!")
+                    return
+                s.push(a / b)
+            else:
+                print("Invalid Operator!")
+                return
+
+    if s.top != 0:
+        print("Invalid Postfix Expression!")
+    else:
+        print("Result:", s.pop())
+
+
+# Main Program
+s = Stack(5)
+
+while True:
+    print("\n--- STACK ADT ---")
+    print("1. Push")
+    print("2. Pop")
+    print("3. Peek")
+    print("4. IsEmpty")
+    print("5. IsFull")
+    print("6. Display")
+    print("7. Parentheses Matching")
+    print("8. Postfix Evaluation")
+    print("9. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    match choice:
+        case 1:
+            x = input("Enter element: ")
+            s.push(x)
+
+        case 2:
+            print("Popped element:", s.pop())
+
+        case 3:
+            print("Top element:", s.peek())
+
+        case 4:
+            print("Stack Empty:", s.isEmpty())
+
+        case 5:
+            print("Stack Full:", s.isFull())
+
+        case 6:
+            s.display()
+
+        case 7:
+            expr = input("Enter expression: ")
+            if parentheses_matching(expr):
+                print("Parentheses are Balanced")
+            else:
+                print("Parentheses are Not Balanced")
+
+        case 8:
+            expr = input("Enter postfix expression (space separated): ")
+            postfix_evaluation(expr)
+
+        case 9:
+            print("Exiting...")
+            break
+
+        case _:
+            print("Invalid Choice!")
