@@ -1,0 +1,104 @@
+def bubble_sort(a):
+    n = len(a)
+    comparisons = 0
+    swaps = 0
+
+    for i in range(n - 1):
+        swapped = False
+
+        for j in range(n - i - 1):
+            comparisons += 1
+
+            if a[j] > a[j + 1]:
+                a[j], a[j + 1] = a[j + 1], a[j]
+                swaps += 1
+                swapped = True
+
+        if not swapped:
+            break
+
+    print("Sorted List:", a)
+    print("Comparisons:", comparisons)
+    print("Swaps:", swaps)
+
+
+def selection_sort(a):
+    n = len(a)
+    comparisons = 0
+    swaps = 0
+
+    for i in range(n - 1):
+        min_index = i
+
+        for j in range(i + 1, n):
+            comparisons += 1
+
+            if a[j] < a[min_index]:
+                min_index = j
+
+        if min_index != i:
+            a[i], a[min_index] = a[min_index], a[i]
+            swaps += 1
+
+    print("Sorted List:", a)
+    print("Comparisons:", comparisons)
+    print("Swaps:", swaps)
+
+
+def binary_search(a, key, low, high):
+    if low > high:
+        return -1, 0
+
+    mid = (low + high) // 2
+    comparisons = 1
+
+    if a[mid] == key:
+        return mid, comparisons
+
+    comparisons += 1
+
+    if key < a[mid]:
+        return binary_search(a, key, low, mid - 1)[0], comparisons + binary_search(a, key, low, mid - 1)[1]
+    else:
+        return binary_search(a, key, mid + 1, high)[0], comparisons + binary_search(a, key, mid + 1, high)[1]
+
+
+# Main program
+a = list(map(int, input("Enter elements: ").split()))
+
+while True:
+    print("\n1. Bubble Sort")
+    print("2. Selection Sort")
+    print("3. Binary Search")
+    print("4. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    match choice:
+        case 1:
+            bubble_sort(a.copy())
+
+        case 2:
+            selection_sort(a.copy())
+
+        case 3:
+            sorted_list = sorted(a)
+            key = int(input("Enter element to search: "))
+
+            index, comparisons = binary_search(
+                sorted_list, key, 0, len(sorted_list) - 1
+            )
+
+            if index != -1:
+                print("Element found at index:", index)
+            else:
+                print("Element not found")
+
+            print("Comparisons:", comparisons)
+
+        case 4:
+            print("Exiting program...")
+            break
+
+        case _:
+            print("Invalid choice!")
